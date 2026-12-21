@@ -1062,6 +1062,7 @@
           ["vinterviken", "Vinterviken"],
           ["klatter", "Klätter­centret"],
           ["aspbib", "Aspuddens bibliotek"],
+          ["veberod", "Veberöd"],
           ["skidbacke", "Skidbacke"],
           ["flygplats", "Flygplats"],
           ["tokyo", "Tokyo"],
@@ -2005,7 +2006,68 @@
         }
         return t;
       }
+      function bgVeberod() {
+        let t =
+          '<rect width="400" height="225" fill="#BFE4FF"/>' +
+          cloud(150, 30, 1, 50, 40) +
+          cloud(330, 20, 0.7, 45, -30) +
+          bird(34, 24, -6) +
+          bird(46, 28, -17);
+        t +=
+          '<path d="M0 124 Q70 104 150 110 Q240 88 320 96 Q366 100 400 92 V190 H0 Z" fill="#A6CF84"/>' +
+          '<path d="M186 116 Q226 106 268 108 L276 124 Q232 120 192 128 Z" fill="#EED96A"/>' +
+          '<path d="M0 150 Q100 136 200 142 T400 136 V190 H0 Z" fill="#BFDC93"/>' +
+          '<path d="M180 152 Q230 144 280 148 M176 162 Q230 154 284 158 M172 172 Q230 164 288 168" stroke="#A9C97C" stroke-width="1.5" fill="none"/>';
+        const e = (t, e, i, r) =>
+          `<g transform="translate(${t} ${e}) scale(${i})"><path d="M-6 4 V11 M-2 5 V11 M5 5 V11 M8 4 V11" stroke="#2A1F33" stroke-width="1.8"/><ellipse rx="10" ry="6" fill="#fff"/><path d="M-4 -5 Q0 -1 -3 3 Q-7 1 -8 -2 Z M3 -2 Q7 -4 8 1 Q5 4 2 2 Z" fill="#2A1F33"/><path d="M10 -2 Q14 2 12 6" stroke="#2A1F33" stroke-width="1" fill="none"/><g>${AT("rotate", "0 -8 -1;-28 -8 -1;-28 -8 -1;0 -8 -1", r)}<ellipse cx="-12" cy="-1" rx="4.2" ry="3.4" fill="#fff"/><ellipse cx="-14.5" cy=".5" rx="1.8" ry="1.4" fill="#FFB3C6"/><path d="M-11 -4 L-9 -6.5" stroke="#2A1F33" stroke-width="1.2"/></g></g>`;
+        ((t += e(212, 132, 0.8, 5) + e(254, 128, 0.65, 7)),
+          (t += '<rect y="180" width="400" height="8" fill="#7DBE6A"/>' + tree(22, 178, 1.05, "#4E9A4A", 5)),
+          (t +=
+            '<path d="M54 58 L62 20 L70 58 Z" fill="#6BAA92"/><path d="M62 20 L70 58 H62 Z" fill="#558C78"/><circle cx="62" cy="18" r="2.2" fill="#D9B44A"/><path d="M62 16 V5 M58.5 9 H65.5" stroke="#3A3A40" stroke-width="1.6"/>'),
+          (t +=
+            '<rect x="84" y="120" width="92" height="66" fill="#F6F3EC"/><path d="M80 122 L94 100 H170 L182 122 Z" fill="#3B3E46"/><path d="M94 100 H170" stroke="#55585F" stroke-width="2"/>' +
+            [100, 128, 156]
+              .map(
+                (t) =>
+                  `<path d="M${t} 170 V146 Q${t + 6} 137 ${t + 12} 146 V170 Z" fill="#3A4656"/><path d="M${t + 6} 141 V170" stroke="#F6F3EC" stroke-width="1"/>`,
+              )
+              .join("")),
+          (t +=
+            '<rect x="40" y="70" width="44" height="116" fill="#FBF9F3"/><rect x="78" y="70" width="6" height="116" fill="#E9E4D8"/><path d="M38 72 L62 46 L86 72 Z" fill="#FBF9F3"/><path d="M36 74 L62 44 L88 74" stroke="#5E9E86" stroke-width="4" fill="none"/>' +
+            '<path d="M50 102 V90 Q54 83 58 90 V102 Z M66 102 V90 Q70 83 74 90 V102 Z" fill="#3A4656"/><circle cx="62" cy="62" r="3.5" fill="#3A4656"/>' +
+            '<circle cx="62" cy="136" r="5.5" fill="#3A4656" stroke="#E2DCCF" stroke-width="2"/><path d="M53 186 V162 Q62 150 71 162 V186 Z" fill="#8B5A33"/><path d="M62 154 V186" stroke="#6E4426" stroke-width="1.2"/><circle cx="66" cy="172" r="1.2" fill="#D9B44A"/>'),
+          (t +=
+            '<rect x="0" y="174" width="36" height="12" fill="#EFEBE2"/><rect x="0" y="172" width="36" height="3" fill="#D6CFC2"/><rect x="88" y="174" width="96" height="12" fill="#EFEBE2"/><rect x="88" y="172" width="96" height="3" fill="#D6CFC2"/>'),
+          (t +=
+            '<rect x="188.5" y="126" width="3" height="60" fill="#25252B"/><path d="M182 116 H198 L195 127 H185 Z" fill="#25252B"/><path d="M185 117.5 H195 L193.5 125.5 H186.5 Z" fill="#FFF1C2"/><path d="M181 116 L190 107 L199 116 Z" fill="#25252B"/><circle cx="190" cy="105.5" r="1.6" fill="#25252B"/>'),
+          (t += tree(280, 178, 0.95, "#58A852", 6)),
+          (t +=
+            '<rect x="356" y="92" width="10" height="18" fill="#B5533C"/><rect x="354" y="90" width="14" height="4" fill="#9E4532"/>' +
+            steam(361, 90, 3, 0) +
+            steam(362, 90, 3, -1.5)),
+          (t +=
+            '<rect x="282" y="134" width="112" height="52" fill="#FBF7EE"/><path d="M274 138 Q276 106 300 103 H378 Q398 106 402 138 Z" fill="#C9A46A"/>'));
+        for (let e = 284; e < 400; e += 7)
+          t += `<path d="M${e} ${e < 292 || e > 386 ? 116 : 107} L${e - 2} 136" stroke="#A9844C" stroke-width="1" opacity=".55"/>`;
+        t +=
+          '<path d="M300 104 H378" stroke="#9C7A45" stroke-width="3"/><path d="M274 138 H402" stroke="#A9844C" stroke-width="3"/>';
+        for (const e of [298, 346, 362])
+          t += `<rect x="${e + 2}" y="142" width="12" height="15" fill="#fff"/><rect x="${e + 3.5}" y="143.5" width="9" height="12" fill="#9CC9E3"/><path d="M${e + 8} 143.5 V155.5 M${e + 3.5} 149.5 H${e + 12.5}" stroke="#fff" stroke-width="1"/>`;
+        return (
+          (t +=
+            '<rect x="333" y="163" width="10" height="23" fill="#2F6B4A"/><circle cx="340.5" cy="175" r=".9" fill="#D9B44A"/>' +
+            '<g stroke="#6B4A2E" stroke-width="2.6">' +
+            [282, 298, 314, 330, 346, 362, 378, 394].map((t) => `<path d="M${t} 138 V186"/>`).join("") +
+            '<path d="M282 161 H394 M282 186 H394 M282 161 L298 138 M378 138 L394 161 M314 186 L330 161 M362 161 L378 186"/></g>'),
+          (t +=
+            '<path d="M210 160 V186 M250 160 V186" stroke="#8C96A0" stroke-width="2.4"/><rect x="200" y="144" width="60" height="17" rx="2" fill="#1F5FAE" stroke="#fff" stroke-width="1.4"/><text x="230" y="156.3" font-family="Baloo 2,Arial,sans-serif" font-size="10" font-weight="800" fill="#fff" text-anchor="middle">Veberöd</text>'),
+          (t +=
+            '<rect y="186" width="400" height="39" fill="#BEB8AE"/><rect y="186" width="400" height="3" fill="#A69F95"/><path d="M0 212 H400" stroke="#ADA69B" stroke-width="1"/>'),
+          t
+        );
+      }
       Object.assign(BGSVG, {
+        veberod: bgVeberod(),
         skidbacke: bgSkid(),
         flygplats: bgFlyg(),
         tokyo: bgTokyo(),
