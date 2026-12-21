@@ -10,6 +10,14 @@ Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem
 - **Versionsvis utveckling:** små steg, en tydlig commit per ändring.
 - **Egen grafik:** all grafik är egenritad SVG. Använd inte figurer, grafik eller namn från Gacha Life eller andra spel.
 - `index.html` i repot är en uppsnyggad (prettier) version av den minifierade artefakten. Redigera den direkt.
+- **Filmfilen bakåtkompatibel:** formatet (`app:"rutfilm"`, `v`) ska alltid kunna öppna äldre filer, också de som
+  sparats i Claude-artefakten.
+
+## Arkivet
+
+- `C:\rutfilm`, `origin` = github.com/vlassl/rutfilm (privat, 2026-12-21). Pusha efter varje commit med
+  `git push origin main` (och `--tags`), aldrig med force.
+- Planerat men inte byggt står i `docs/framtida.md`; det som byggs stryks där.
 
 ## Arkitektur (i `index.html`)
 
@@ -28,13 +36,6 @@ Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem
 | Dela | `exportFile` / `importFile` (JSON med `app:"rutfilm", v:2`), `exportVideo` (canvas + MediaRecorder → MP4/WebM), `offerFile` |
 | Lagring | `localStorage`, nyckel `rutfilm-v1`, sparas via `save()` med 250 ms fördröjning; `snap()`/`undo()` för Ångra |
 
-## Att göra vid flytten till GitHub
-
-1. **`offerFile`** försöker först `claude.use('downloads')` (finns bara i Claude-artefakten) och faller tillbaka på en vanlig `<a download>`. Ta bort Claude-delen och variabeln `DL`, och lägg gärna till `navigator.share({files})` så att videon kan delas direkt från iPhone.
-2. **Data följer inte med:** GitHub Pages är en annan origin, så filmer och karaktärer från artefakten syns inte. Användaren flyttar dem med **Spara & dela → Spara filmfil** i artefakten och **Öppna filmfil** på GitHub-versionen. Behåll importformatet bakåtkompatibelt.
-3. **PWA:** lägg till `manifest` (kan bäddas in som data-URL för att behålla en fil) och eventuellt service worker för offline. Testa "Lägg till på hemskärmen" på iPhone.
-4. **GitHub Pages:** publicera från `main`, rotmappen.
-
 ## Kända begränsningar
 
 - Videoexporten spelar in i realtid och får inte med SVG-animationerna (gående ben, moln, blinkande skyltar); glidning och framskrivna repliker kommer med.
@@ -42,9 +43,5 @@ Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem
 - Vapen visas inte i poserna Vinkar, Jublar och Funderar (hamnade vid huvudet).
 - Platsbakgrunderna (Midsommarkransens skola, Krubb, Bonne Femme, Svandammsparken, Kawaii-butiken, Vinterviken, Klättercentret, Aspuddens bibliotek) är tolkade från beskrivningar, inte från foton.
 
-## Idéer framåt
-
-- Molnsynk mellan enheter
-- Fler scener, föremål och poser
-- Ljud och musik per ruta
-- Videoexport med animationerna
+Det som återstår av flytten till GitHub (Claude-delen i `offerFile`, Pages, PWA, filmerna från artefakten),
+rättningarna av begränsningarna ovan och idéerna framåt står i `docs/framtida.md`.
