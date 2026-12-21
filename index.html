@@ -3980,7 +3980,15 @@
       function markStrip() {
         const t = $("#frames").children;
         for (let e = 0; e < S.frames.length; e++) t[e].classList.toggle("on", e === S.cur);
-        t[S.cur] && t[S.cur].scrollIntoView({ block: "nearest", inline: "nearest" });
+        // Rulla bara remsan i sidled så att rutan syns – aldrig sidan (scrollIntoView flyttade
+        // hela sidan ner till remsan varje gång något flyttades på scenen).
+        const f = $("#frames"),
+          c = t[S.cur];
+        if (c) {
+          const a = c.getBoundingClientRect(),
+            b = f.getBoundingClientRect();
+          a.left < b.left ? (f.scrollLeft += a.left - b.left - 4) : a.right > b.right && (f.scrollLeft += a.right - b.right + 4);
+        }
         const e = S.frames.reduce((t, e) => t + e.dur, 0);
         $("#cnt").textContent = `Ruta ${S.cur + 1} av ${S.frames.length}, ${e.toFixed(1)} s film`;
       }
