@@ -937,6 +937,7 @@
           ["uniform", "Skoluniform"],
           ["hoodie", "Hoodie"],
           ["jacka", "Vinterjacka"],
+          ["tomte", "Tomtedräkt"],
         ],
         CLOTH = [
           "#FF4FA3",
@@ -978,6 +979,8 @@
           ["cowboyhatt", "Cowboyhatt"],
           ["trollhatt", "Trollkarlshatt"],
           ["krona", "Krona"],
+          ["tomteluva", "Tomteluva"],
+          ["tomteskagg", "Tomteskägg"],
         ],
         MARK = [
           ["fraknar", "Fräknar"],
@@ -1018,6 +1021,8 @@
           ["katt", "Katt"],
           ["blomma", "Blomma"],
           ["fotboll", "Fotboll"],
+          ["julgran", "Julgran"],
+          ["snoflinga", "Snöflinga"],
         ],
         EXPR = [
           ["glad", "😊", "Glad"],
@@ -1148,7 +1153,7 @@
           ],
         },
         MOVING = new Set(["gar", "springer", "cyklar", "skate", "snowboard"]);
-      function arms(t, e, i, r = "") {
+      function arms(t, e, i, r = "", k = "") {
         const l =
             !(r && PROPS[r] && PROPS[r].g) ||
             ["ater", "cyklar"].includes(t) ||
@@ -1163,14 +1168,14 @@
               const n = t < 50 ? -1 : 1,
                 c = t + 5 * n,
                 o = t + 6 * n;
-              return `<g>${AT("rotate", `${s * r} ${t} 92;${-s * r} ${t} 92;${s * r} ${t} 92`, a)}<polyline points="${t} 92 ${c} 110 ${o} 126" fill="none" stroke="${e}" stroke-width="9"/>${t > 50 && l ? heldSVG(l, o, 126) : ""}<circle cx="${o}" cy="126" r="4.8" fill="${i}"/></g>`;
+              return `<g>${AT("rotate", `${s * r} ${t} 92;${-s * r} ${t} 92;${s * r} ${t} 92`, a)}<polyline points="${t} 92 ${c} 110 ${o} 126" fill="none" stroke="${e}" stroke-width="9"/>${t > 50 && l ? heldSVG(l, o, 126) : ""}${k ? `<circle cx="${(c + 0.72 * (o - c)).toFixed(1)}" cy="121.5" r="5.4" fill="${k}"/>` : ""}<circle cx="${o}" cy="126" r="4.8" fill="${i}"/></g>`;
             };
           return s(37, -1) + s(63, 1);
         }
         return (ARMS[t] || ARMS.sta)
           .map(
             (r, s) =>
-              `<polyline points="${r.join(" ")}" fill="none" stroke="${e}" stroke-width="9"/>${1 === s && l && "vinkar" !== t && "jublar" !== t ? heldSVG(l, r[4], r[5], a) : ""}<circle cx="${r[4]}" cy="${r[5]}" r="4.8" fill="${i}"/>`,
+              `<polyline points="${r.join(" ")}" fill="none" stroke="${e}" stroke-width="9"/>${1 === s && l && "vinkar" !== t && "jublar" !== t ? heldSVG(l, r[4], r[5], a) : ""}${k ? `<circle cx="${(r[2] + 0.72 * (r[4] - r[2])).toFixed(1)}" cy="${(r[3] + 0.72 * (r[5] - r[3])).toFixed(1)}" r="5.4" fill="${k}"/>` : ""}<circle cx="${r[4]}" cy="${r[5]}" r="4.8" fill="${i}"/>`,
           )
           .join("");
       }
@@ -2547,8 +2552,8 @@
       };
       function printSVG(t, e) {
         if (!t || !t.t || "ingen" === t.t) return "";
-        const i = "klanning" === e ? 97 : "uniform" === e ? 116 : 108,
-          r = "klanning" === e || "uniform" === e ? 0.62 : 0.95,
+        const i = "klanning" === e ? 97 : "uniform" === e ? 116 : "tomte" === e ? 101 : 108,
+          r = "klanning" === e || "uniform" === e ? 0.62 : "tomte" === e ? 0.65 : 0.95,
           l = t.c || "#2B2340";
         let a = "";
         if ("text" === t.t) {
@@ -2559,7 +2564,16 @@
         } else if ("rita" === t.t) {
           if (!t.img) return "";
           a = `<image href="${t.img}" x="-12" y="-12" width="24" height="24"/>`;
-        } else
+        } else if ("julgran" === t.t)
+          a = `<path d="M0 -10 L6 -2 H3 L8 6 H-8 L-3 -2 H-6 Z" fill="#2F9152"/><rect x="-1.5" y="6" width="3" height="3" fill="#7A5230"/><path transform="translate(0 -10) scale(.32)" d="${PRINTPATH.stjarna}" fill="#FFD23F"/><circle cx="-2" cy="-1" r="1.1" fill="#E53950"/><circle cx="2.5" cy="3" r="1.1" fill="#FFD23F"/><circle cx="-4" cy="4" r="1.1" fill="#4F7BFF"/><circle cx="1" cy="-5" r="1" fill="#FF7FB8"/>`;
+        else if ("snoflinga" === t.t)
+          a = [0, 60, 120, 180, 240, 300]
+            .map(
+              (t) =>
+                `<path transform="rotate(${t})" d="M0 0 V-9 M0 -5 L-3 -8 M0 -5 L3 -8" stroke="${l}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+            )
+            .join("");
+        else
           "smiley" === t.t
             ? (a =
                 '<circle r="9" fill="#FFD23F" stroke="#2B2340" stroke-width=".8"/><circle cx="-3" cy="-2.5" r="1.2" fill="#2B2340"/><circle cx="3" cy="-2.5" r="1.2" fill="#2B2340"/><path d="M-4.5 2 Q0 6.5 4.5 2" stroke="#2B2340" stroke-width="1.2" fill="none"/>')
@@ -2604,6 +2618,7 @@
         ryggsack: "#4F7BFF",
         cowboyhatt: "#A0643A",
         trollhatt: "#5B3FD1",
+        tomteluva: "#E53950",
       };
       function accBack(t, e, i, r) {
         let l = "";
@@ -2645,6 +2660,9 @@
           t.includes("solglasogon") &&
             (i +=
               '<path d="M28 51 H48 Q48 65 38.5 65 Q29 65 28 51 Z M52 51 H72 Q71 65 61.5 65 Q52 65 52 51 Z" fill="#1A1325"/><path d="M26 51 H74" stroke="#1A1325" stroke-width="2"/><path d="M31 54 L36 54 M55 54 L60 54" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>'),
+          t.includes("tomteskagg") &&
+            (i +=
+              '<path d="M21 54 Q20 104 50 114 Q80 104 79 54 Q73 78 58 77 Q54 80 50 80 Q46 80 42 77 Q27 78 21 54 Z" fill="#fff" stroke="#DCE2EA" stroke-width="1"/><path d="M30 84 Q34 90 32 96 M42 92 Q46 100 44 106 M58 92 Q54 100 56 106 M70 84 Q66 90 68 96" stroke="#DCE2EA" stroke-width="1.2" fill="none"/><path d="M36 67 Q43 61 50 65.5 Q57 61 64 67 Q57 73 50 70 Q43 73 36 67 Z" fill="#fff" stroke="#DCE2EA" stroke-width="1"/>'),
           i
         );
       }
@@ -2700,6 +2718,8 @@
             (a += `<path d="M17 38 Q18 6 50 6 Q82 6 83 38 Z" fill="${n}"/><path d="M50 36 Q80 30 97 39 Q80 44 50 40 Z" fill="${shade(n, -35)}"/><circle cx="50" cy="7" r="3" fill="${shade(n, -35)}"/>`),
           t.includes("mossa") &&
             (a += `<path d="M16 42 Q16 6 50 4 Q84 6 84 42 Z" fill="${n}"/><rect x="14" y="35" width="72" height="11" rx="5" fill="${shade(n, -25)}"/><path d="M30 12 V35 M42 6 V35 M58 6 V35 M70 12 V35" stroke="${shade(n, -15)}" stroke-width="2"/><circle cx="50" cy="3" r="7" fill="#fff"/>`),
+          t.includes("tomteluva") &&
+            (a += `<path d="M18 40 Q20 6 54 2 Q78 0 88 24 Q78 18 70 22 Q80 30 82 40 Z" fill="${s("tomteluva")}"/><path d="M70 22 Q80 30 82 40" stroke="${shade(s("tomteluva"), -30)}" stroke-width="1.5" fill="none"/><rect x="14" y="34" width="72" height="11" rx="5.5" fill="#fff"/><circle cx="88" cy="26" r="6" fill="#fff"/>`),
           t.includes("hjalm") &&
             (a += `<path d="M15 44 Q14 4 50 3 Q86 4 85 44 Q50 34 15 44 Z" fill="${n}"/><path d="M31 12 L35 32 M50 6 V29 M69 12 L65 32" stroke="${shade(n, -35)}" stroke-width="3"/><path d="M18 46 L30 72 M82 46 L70 72" stroke="#2A1F33" stroke-width="1.5"/>`),
           t.includes("cowboyhatt"))
@@ -2777,7 +2797,7 @@
         let u = accBody(f, t) + backHair(t, a, s) + accBack(f, t, a, p);
         const F = (HS[t.hair] || HS.rak).b;
         "mohawk" !== F && "buzz" !== F && (u += `<ellipse cx="50" cy="46" rx="34" ry="32" fill="${a}"/>`);
-        const x = ["troja", "hoodie", "jacka"].includes(t.outfit),
+        const x = ["troja", "hoodie", "jacka", "tomte"].includes(t.outfit),
           $ = "klanning" === t.outfit || "uniform" === t.outfit,
           y = x ? d : n;
         "cyklar" === i && (u += bikeLeg(y, !0) + bike(p) + bikeLeg(y, !1));
@@ -2797,7 +2817,9 @@
           (u += `<rect x="45" y="72" width="10" height="16" fill="${c}"/>`),
           "jacka" === t.outfit
             ? (u += `<path d="M31 86 Q50 80 69 86 L73 136 Q50 141 27 136 Z" fill="${o}"/><path d="M29 100 Q50 104 71 100 M28 114 Q50 118 72 114 M28 127 Q50 131 72 127" stroke="${shade(o, -28)}" stroke-width="1.3" fill="none"/><path d="M50 84 V138" stroke="${shade(o, -40)}" stroke-width="1.5"/><path d="M38 82 Q50 90 62 82 L62 88 Q50 96 38 88 Z" fill="${shade(o, -18)}"/>`)
-            : (u += `<path d="M35 86 Q50 81 65 86 L69 134 Q50 138 31 134 Z" fill="${"uniform" === t.outfit ? h : o}"/>`),
+            : "tomte" === t.outfit
+              ? (u += `<path d="M30 86 Q50 80 70 86 L75 140 Q50 145 25 140 Z" fill="${o}"/><path d="M25 136 Q50 141 75 136 L76 144 Q50 149 24 144 Z" fill="#fff"/><rect x="28" y="112" width="44" height="6" fill="#2A1F33"/><rect x="45" y="110.5" width="10" height="9" rx="1.5" fill="none" stroke="#FFD23F" stroke-width="2"/><path d="M37 82 Q50 92 63 82 L65 89 Q50 99 35 89 Z" fill="#fff"/>`)
+              : (u += `<path d="M35 86 Q50 81 65 86 L69 134 Q50 138 31 134 Z" fill="${"uniform" === t.outfit ? h : o}"/>`),
           "hoodie" === t.outfit &&
             (u += `<path d="M39 114 L61 114 L63 128 L37 128 Z" fill="${shade(o, -18)}"/><path d="M46 89 L45 103 M54 89 L55 103" stroke="#fff" stroke-width="1.5"/>`),
           "shorts" === t.outfit &&
@@ -2808,21 +2830,22 @@
             (u += `<path d="M31 124 L69 124 L77 154 L23 154 Z" fill="${d}"/><path d="M40 124 L36 154 M50 124 L50 154 M60 124 L64 154" stroke="${shade(d, -28)}" stroke-width="1.2"/><path d="M36 86 L50 104 L64 86 L60 84 L50 96 L40 84 Z" fill="${p}"/><path d="M50 98 L46 108 L50 114 L54 108 Z" fill="#E53950"/>`),
           (u += printSVG(t.print, t.outfit) + accNeck(f, t)));
         const m = "uniform" === t.outfit ? h : o,
-          w = "fundera" === i || "ater" === i;
-        (w || (u += arms(i, m, n, r)), (u += `<ellipse cx="50" cy="50" rx="31" ry="29" fill="${n}"/>` + faceTint(e)));
+          w = "fundera" === i || "ater" === i,
+          q = "tomte" === t.outfit ? "#fff" : "";
+        (w || (u += arms(i, m, n, r, q)), (u += `<ellipse cx="50" cy="50" rx="31" ry="29" fill="${n}"/>` + faceTint(e)));
         const b = "rodnar" === e || "kar" === e ? 0.75 : 0.3;
         if (
           ((u += `<ellipse cx="32" cy="66" rx="5.5" ry="2.8" fill="#FF6F9F" opacity="${b}"/><ellipse cx="68" cy="66" rx="5.5" ry="2.8" fill="#FF6F9F" opacity="${b}"/>`),
           (u += marks(t.mark) + eyes(e, t.eye, t.eye2, t.lash) + mouth(e) + beard(t.beard, a) + must(t.must, a)),
           "ater" === i
-            ? ((u += `<g>${AT("translate", "0 0;0 2.5;0 0", 0.7)}${arms(i, m, n)}<g transform="translate(58 77) rotate(-8) scale(1.35)"><path d="M-11 0 Q0 -12 11 0 Z" fill="#E0A050"/><circle cx="-4" cy="-5" r=".7" fill="#FFF3D6"/><circle cx="3" cy="-6" r=".7" fill="#FFF3D6"/><path d="M-12 1 q2 2 4 0 t4 0 t4 0 t4 0 t4 0 t4 0" stroke="#6FBF4A" stroke-width="2.2" fill="none"/><path d="M-11 2.5 H11 L6 6 Z" fill="#FFC53D"/><rect x="-11" y="3" width="22" height="4.5" rx="2" fill="#6B3A22"/><rect x="-11" y="8" width="22" height="4" rx="2" fill="#E0A050"/><circle cx="-11" cy="2" r="3.6" fill="#F6E1B0"/><circle cx="-11" cy="6" r="3" fill="#F6E1B0"/></g></g>`),
+            ? ((u += `<g>${AT("translate", "0 0;0 2.5;0 0", 0.7)}${arms(i, m, n, "", q)}<g transform="translate(58 77) rotate(-8) scale(1.35)"><path d="M-11 0 Q0 -12 11 0 Z" fill="#E0A050"/><circle cx="-4" cy="-5" r=".7" fill="#FFF3D6"/><circle cx="3" cy="-6" r=".7" fill="#FFF3D6"/><path d="M-12 1 q2 2 4 0 t4 0 t4 0 t4 0 t4 0 t4 0" stroke="#6FBF4A" stroke-width="2.2" fill="none"/><path d="M-11 2.5 H11 L6 6 Z" fill="#FFC53D"/><rect x="-11" y="3" width="22" height="4.5" rx="2" fill="#6B3A22"/><rect x="-11" y="8" width="22" height="4" rx="2" fill="#E0A050"/><circle cx="-11" cy="2" r="3.6" fill="#F6E1B0"/><circle cx="-11" cy="6" r="3" fill="#F6E1B0"/></g></g>`),
               (u += [0, 1]
                 .map(
                   (t) =>
                     `<g opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="${0.6 * -t}s" repeatCount="indefinite"/>${AT("translate", `${46 + 6 * t} 84;${42 + 10 * t} 104`, 1.2, ` begin="${0.6 * -t}s"`)}<circle r="1.1" fill="#E0A050"/></g>`,
                 )
                 .join("")))
-            : w && (u += arms(i, m, n, r)),
+            : w && (u += arms(i, m, n, r, q)),
           (u += frontHair(t, a, s, p)),
           r && PROPS[r] && PROPS[r].g && ("vinkar" === i || "jublar" === i) && !WEAPON.has(r))
         ) {
@@ -2983,7 +3006,7 @@
               )}<button class="chip ${"erase" === PEN.c ? "on" : ""}" data-act="pen" data-v="erase">Sudd</button><button class="chip" data-act="padclear">Rensa</button></div></div>`),
           "ingen" === l.t ||
             "rita" === l.t ||
-            ["smiley", "regnbage", "fotboll"].includes(l.t) ||
+            ["smiley", "regnbage", "fotboll", "julgran"].includes(l.t) ||
             (s += `<div class="row">${e("_pc", CLOTH, l.c)}</div>`),
           `<div class="shead"><h2>${t._new ? "Ny karaktär" : "Ändra karaktär"}</h2><button data-act="ed-rand">Slumpa</button><button data-act="close">Stäng</button></div>\n <div class="ed"><div class="prev">${charSVG(t, "glad", "vinkar")}</div><div>\n <label class="f"><span>Namn</span><input data-in="ed-name" value="${esc(t.name)}" maxlength="20"></label>\n <h3 class="sec">Hår</h3>\n <div class="f"><span>Frisyr</span><div class="row">${i("hair", HAIR)}</div></div>\n <div class="f"><span>Längd <b id="lenv">${Math.round(100 * t.len)}</b></span><input type="range" min="0" max="100" value="${Math.round(100 * t.len)}" data-in="ed-len" aria-label="Hårlängd"></div>\n <div class="f"><span>Hårfärg</span><div class="row">${e("hc", HAIRC)}</div></div>\n <h3 class="sec">Ansikte</h3>\n <div class="f"><span>Ögonfärg</span><div class="row">${e("eye", EYEC)}</div></div>\n <div class="f"><span>Andra ögat</span><div class="row"><button class="chip ${t.eye2 ? "" : "on"}" data-act="ed2" data-v="same">Samma färg</button><button class="chip ${t.eye2 ? "on" : ""}" data-act="ed2" data-v="diff">Olika färg</button></div>${t.eye2 ? `<div class="row" style="margin-top:4px">${e("eye2", EYEC)}</div>` : ""}</div>\n <div class="f"><span>Ögonfransar</span><div class="row">${i("lash", LASH)}</div></div>\n <div class="f"><span>Hud</span><div class="row">${e("skin", SKIN)}</div></div>\n <div class="f"><span>Detaljer</span><div class="row">${r("mark", MARK)}</div></div>\n <div class="f"><span>Skägg</span><div class="row">${i("beard", BEARD)}</div></div>\n <div class="f"><span>Mustasch</span><div class="row">${i("must", MUST)}</div></div>\n <h3 class="sec">Kläder</h3>\n <div class="f"><span>Typ</span><div class="row">${i("outfit", OUTFIT)}</div></div>\n <div class="f"><span>${"klanning" === t.outfit ? "Klänningens färg" : "Överdel"}</span><div class="row">${e("top", CLOTH)}</div></div>\n ${"klanning" === t.outfit ? "" : `<div class="f"><span>${"uniform" === t.outfit ? "Kjol" : "shorts" === t.outfit ? "Shorts" : "Byxor"}</span><div class="row">${e("bot", CLOTH)}</div></div>`}\n <div class="f"><span>Tryck på tröjan</span>${s}</div>\n <h3 class="sec">Tillbehör <small>(välj flera)</small></h3>\n <div class="f"><div class="row">${r("acc", ACC)}</div></div>\n <div class="f"><span>Tillbehörsfärg</span><div class="row"><button class="chip ${t.accC ? "" : "on"}" data-act="ed" data-k="accC" data-v="">Standard</button>${e("accC", CLOTH)}</div></div>\n </div></div>\n <div class="row" style="margin-top:6px">${t._new ? "" : '<button class="danger" data-act="ed-del" data-arm="1">Ta bort karaktär</button>'}<span class="sp"></span><button class="play" data-act="ed-save">Spara</button></div>`
         );
@@ -4157,7 +4180,11 @@
             ((ED = { ...randChar(), _new: !0, _add: "add" === e }), openSheet(edHTML()));
             break;
           case "ed":
-            ("_pc" === i.dataset.k ? (ED.print.c = e) : (ED[i.dataset.k] = e || null), reEd());
+            ("_pc" === i.dataset.k ? (ED.print.c = e) : (ED[i.dataset.k] = e || null),
+              "outfit" === i.dataset.k &&
+                "tomte" === e &&
+                ((ED.top = ED.bot = "#E53950"), ED.acc.includes("tomteluva") || ED.acc.push("tomteluva")),
+              reEd());
             break;
           case "edt": {
             const t = ED[i.dataset.k],

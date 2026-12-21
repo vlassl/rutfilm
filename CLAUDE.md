@@ -45,7 +45,7 @@ Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem
 - Videoexporten spelar in i realtid och får inte med SVG-animationerna (gående ben, moln, blinkande skyltar); glidning och framskrivna repliker kommer med.
 - Allt ligger i `localStorage` – många filmer med ritade tryck kan fylla kvoten (varning visas i Mina filmer).
 - Vapen visas inte i poserna Vinkar, Jublar och Funderar (hamnade vid huvudet).
-- Platsbakgrunderna (Midsommarkransens skola, Krubb, Bonne Femme, Svandammsparken, Kawaii-butiken, Vinterviken, Klättercentret, Aspuddens bibliotek) är tolkade från beskrivningar, inte från foton.
+- Platsbakgrunderna (Midsommarkransens skola, Krubb, Bonne Femme, Svandammsparken, Kawaii-butiken, Vinterviken, Klättercentret, Aspuddens bibliotek) är tolkade från beskrivningar, inte från foton. I Veberöd (2026-12-21) är kyrkan ritad efter fotot på Wikipedia; korsvirkeshuset, åkrarna och korna är tolkade.
 
 Det som återstår av flytten till GitHub (Claude-delen i `offerFile`, PWA, filmerna från artefakten),
 rättningarna av begränsningarna ovan och idéerna framåt står i `docs/framtida.md`.
