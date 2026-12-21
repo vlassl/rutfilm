@@ -1,0 +1,50 @@
+# Rutfilm – överlämning till Claude Code
+
+Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem ruta för ruta på animerade bakgrunder och spelar upp resultatet som film. Den har byggts i Claude-chatten som en artefakt och flyttas nu till GitHub och GitHub Pages.
+
+## Regler
+
+- **En enda fil:** allt (HTML, CSS, JS, SVG-grafik, ikon) ligger i `index.html`. Inga byggsteg, inga ramverk, inga externa beroenden utom typsnittet Baloo 2 från Google Fonts.
+- **Svenskt gränssnitt:** alla texter i UI på svenska.
+- **Hemskärmsikon:** ligger inbäddad som base64 i `<link rel="apple-touch-icon">`. Lägg aldrig ikonen som separat fil.
+- **Versionsvis utveckling:** små steg, en tydlig commit per ändring.
+- **Egen grafik:** all grafik är egenritad SVG. Använd inte figurer, grafik eller namn från Gacha Life eller andra spel.
+- `index.html` i repot är en uppsnyggad (prettier) version av den minifierade artefakten. Redigera den direkt.
+
+## Arkitektur (i `index.html`)
+
+| Del | Innehåll |
+|---|---|
+| Listor högst upp | `HAIR`, `HAIRC`, `EYEC`, `SKIN`, `OUTFIT`, `CLOTH`, `ACC`, `MARK`, `BEARD`, `MUST`, `LASH`, `PRINTS`, `EXPR`, `POSE`, `BGS`, `BTYPES` |
+| `charSVG(c, uttryck, pose, föremål)` | Ritar en karaktär som SVG (viewBox 0 0 100 200, fötter vid y≈190). Cachas i `CC`. Hjälpfunktioner: `backHair`, `frontHair`, `eyes`, `mouth`, `beard`, `must`, `printSVG`, `acc*`, `arms`, `legsSVG`, `bike`, `board`, `extras` |
+| `BGSVG` + `bg*()` | Bakgrunder som SVG (viewBox 0 0 400 225) med SMIL-animationer. Hjälpfunktioner: `cloud`, `tree`, `pine`, `bird`, `steam`, `blink`, `waves`, `bricks` |
+| `PROPS` | Föremål: `n` namn, `w/h` storlek, `svg`, `g` greppunkt och `hs` skala om föremålet kan hållas. `HANDPOS`, `WEAPON`, `heldSVG` styr hur det hålls |
+| `S` (tillstånd) | `chars`, `frames`, `cur`, `name`, `fid`, `lib` (övriga filmer), `onion`. Varje ruta: `bg`, `chars[]`, `props[]`, `bubbles[]`, `dur`, `cap` |
+| Rendering | `renderInto`, `paint`, `renderTools`, `renderStrip`, `chHTML`, `prHTML`, `bubHTML` |
+| Händelser | `act(namn, värde, element)` – alla knappar har `data-act`; dragning via pointer-events på `#stage` |
+| Editor | `edHTML`, `edInput`, `initPad` (ritruta för tröjtryck), `normChar` (migrerar gamla karaktärer) |
+| Filmbibliotek | `filmsHTML`, `openFilms`, `filmAct`, `stashCur`, `setFilm` |
+| Uppspelning | `play`, `showP`, `nextP` – glidande förflyttning för poser i `MOVING`, repliker skrivs fram |
+| Dela | `exportFile` / `importFile` (JSON med `app:"rutfilm", v:2`), `exportVideo` (canvas + MediaRecorder → MP4/WebM), `offerFile` |
+| Lagring | `localStorage`, nyckel `rutfilm-v1`, sparas via `save()` med 250 ms fördröjning; `snap()`/`undo()` för Ångra |
+
+## Att göra vid flytten till GitHub
+
+1. **`offerFile`** försöker först `claude.use('downloads')` (finns bara i Claude-artefakten) och faller tillbaka på en vanlig `<a download>`. Ta bort Claude-delen och variabeln `DL`, och lägg gärna till `navigator.share({files})` så att videon kan delas direkt från iPhone.
+2. **Data följer inte med:** GitHub Pages är en annan origin, så filmer och karaktärer från artefakten syns inte. Användaren flyttar dem med **Spara & dela → Spara filmfil** i artefakten och **Öppna filmfil** på GitHub-versionen. Behåll importformatet bakåtkompatibelt.
+3. **PWA:** lägg till `manifest` (kan bäddas in som data-URL för att behålla en fil) och eventuellt service worker för offline. Testa "Lägg till på hemskärmen" på iPhone.
+4. **GitHub Pages:** publicera från `main`, rotmappen.
+
+## Kända begränsningar
+
+- Videoexporten spelar in i realtid och får inte med SVG-animationerna (gående ben, moln, blinkande skyltar); glidning och framskrivna repliker kommer med.
+- Allt ligger i `localStorage` – många filmer med ritade tryck kan fylla kvoten (varning visas i Mina filmer).
+- Vapen visas inte i poserna Vinkar, Jublar och Funderar (hamnade vid huvudet).
+- Platsbakgrunderna (Midsommarkransens skola, Krubb, Bonne Femme, Svandammsparken, Kawaii-butiken, Vinterviken, Klättercentret, Aspuddens bibliotek) är tolkade från beskrivningar, inte från foton.
+
+## Idéer framåt
+
+- Molnsynk mellan enheter
+- Fler scener, föremål och poser
+- Ljud och musik per ruta
+- Videoexport med animationerna
