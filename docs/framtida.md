@@ -10,11 +10,9 @@ stryks här; det byggda står i versionshistoriken.
   finns i Claude-artefakten, och faller sedan tillbaka på en vanlig `<a download>`. Ta bort Claude-delen och variabeln
   `DL`, och lägg till `navigator.share({files})` så att videon och filmfilen kan delas direkt från iPhone (med
   `<a download>` kvar där delning saknas). Beslutat (Victor 2026-12-21).
-- **GitHub Pages** (Victor 2026-12-21): publicera från `main`, rotmappen. Väntar på Victor: repot är privat, och Pages
-  för ett privat repo kräver GitHub Pro – annars måste repot vara publikt (då syns också platsbakgrundernas namn).
 - **Flytta filmerna från artefakten** (Victor 2026-12-21): GitHub Pages är en annan origin, så filmer och karaktärer i
   artefaktens `localStorage` följer inte med. Flyttas för hand med **Spara & dela → Spara filmfil** i artefakten och
-  **Öppna filmfil** på GitHub-versionen. Väntar på Victor, när Pages är uppe.
+  **Öppna filmfil** på https://vlassl.github.io/rutfilm/. Väntar på Victor (Pages är uppe sedan 2026-12-21).
 - **PWA** (Victor 2026-12-21): `manifest` inbäddat som data-URL (behåller en fil) och eventuellt en service worker för
   offline; testa "Lägg till på hemskärmen" på iPhone. Öppna frågor: en service worker måste vara en egen fil på samma
   origin (den kan inte vara en data-URL), vilket bryter regeln om en enda fil – offline med en `sw.js` bredvid, eller

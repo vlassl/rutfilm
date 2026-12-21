@@ -16,7 +16,8 @@ All grafik är egenritad SVG.
 
 ## Kör
 
-Öppna `index.html` i en webbläsare, eller publicera repot med GitHub Pages. Allt sparas lokalt i webbläsaren.
+Appen ligger på https://vlassl.github.io/rutfilm/ – på iPhone: Dela → Lägg till på hemskärmen. Det går också att
+öppna `index.html` direkt i en webbläsare. Allt sparas lokalt i webbläsaren.
 
 ## Flytta filmer från Claude-artefakten
 

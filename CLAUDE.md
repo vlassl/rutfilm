@@ -15,8 +15,12 @@ Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem
 
 ## Arkivet
 
-- `C:\rutfilm`, `origin` = github.com/vlassl/rutfilm (privat, 2026-12-21). Pusha efter varje commit med
+- `C:\rutfilm`, `origin` = github.com/vlassl/rutfilm, **publikt** (Victor 2026-12-21). Pusha efter varje commit med
   `git push origin main` (och `--tags`), aldrig med force.
+- Appen ligger på GitHub Pages, https://vlassl.github.io/rutfilm/ (från `main`, rotmappen): varje push till `main`
+  publiceras där inom någon minut. Kontrollera att sajten svarar efter en push.
+- Commits görs med GitHubs anonyma adress `299525767+vlassl@users.noreply.github.com` (satt i arkivets egen
+  `git config user.email`), aldrig med Victors privata e-post – historiken är publik.
 - Planerat men inte byggt står i `docs/framtida.md`; det som byggs stryks där.
 
 ## Arkitektur (i `index.html`)
@@ -43,5 +47,5 @@ Rutfilm är en filmapp i chibi-stil där man skapar karaktärer, placerar ut dem
 - Vapen visas inte i poserna Vinkar, Jublar och Funderar (hamnade vid huvudet).
 - Platsbakgrunderna (Midsommarkransens skola, Krubb, Bonne Femme, Svandammsparken, Kawaii-butiken, Vinterviken, Klättercentret, Aspuddens bibliotek) är tolkade från beskrivningar, inte från foton.
 
-Det som återstår av flytten till GitHub (Claude-delen i `offerFile`, Pages, PWA, filmerna från artefakten),
+Det som återstår av flytten till GitHub (Claude-delen i `offerFile`, PWA, filmerna från artefakten),
 rättningarna av begränsningarna ovan och idéerna framåt står i `docs/framtida.md`.
